@@ -77,17 +77,40 @@ dsh-quote-bookmarks/
 
 浏览器半区是手写的加载器格式（`window.__ModuleLoader__.load({ id, factory })`），**不需要构建**，改完直接生效。
 
-## 安装 / 更新
+## 安装
 
-已在 `~/.dsh/profiles/web/package.json` 中登记：
+### 方式一：从 GitHub 安装（推荐）
 
-- `dsh.profile.bundles` 追加 `dsh-quote-bookmarks`
-- `dependencies` 追加 `"dsh-quote-bookmarks": "link:C:/temp/dsh-quote-bookmarks"`
+```powershell
+dsh plugin --profile web add github:abc3147342582-ship-it/dsh-quote-bookmarks
+```
 
-`~/.dsh/profiles/web/cordis.patch.yml` 里有一行 `insert` 把插件挂进插件树。
+装完重启 `dsh web`（宿主半区需要重新加载）：
 
-- **浏览器半区改动**：刷新页面即可（client 侧有 HMR，通常自动重建）
-- **宿主半区改动**：必须重启 `dsh web`（ESM 模块缓存，热替换不生效）
+```powershell
+dsh web
+```
+
+`dsh plugin add` 会通过 pnpm 拉取仓库、检测到包里的 `dsh.bundle` 声明后自动加入 `dsh.profile.bundles`。本包已提交打包产物、**没有构建步骤**，安装时不需要跑编译。
+
+### 方式二：本地开发（软链，改码即生效）
+
+```powershell
+dsh plugin --profile web add C:/path/to/dsh-quote-bookmarks
+```
+
+或在 profile 的 `package.json` 里手工登记一个 `link:` 依赖 + 在 `~/.dsh/profiles/web/cordis.patch.yml` 补一行：
+
+```yaml
+- insert:
+    - id: quote-bookmarks
+      name: dsh-quote-bookmarks
+```
+
+### 更新
+
+- **浏览器半区（`lib/client.js`）改动**：刷新页面即可，client 侧有 HMR 会自动重建 bundle
+- **宿主半区（`lib/index.js`）改动**：必须重启 `dsh web`——ESM 模块缓存，热替换不生效
 
 ## 卸载
 
@@ -107,4 +130,4 @@ dsh-quote-bookmarks/
 
 ## 许可
 
-MIT
+MIT，见 [LICENSE](./LICENSE)。

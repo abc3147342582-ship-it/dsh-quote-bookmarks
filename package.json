@@ -27,6 +27,15 @@
     "quote"
   ],
   "license": "MIT",
+  "author": "abc3147342582-ship-it",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abc3147342582-ship-it/dsh-quote-bookmarks.git"
+  },
+  "homepage": "https://github.com/abc3147342582-ship-it/dsh-quote-bookmarks#readme",
+  "bugs": {
+    "url": "https://github.com/abc3147342582-ship-it/dsh-quote-bookmarks/issues"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
