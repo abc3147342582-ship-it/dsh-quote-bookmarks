@@ -1,0 +1,7 @@
+# dsh-quote-bookmarks bundle patch.
+#
+# 一行双面插件：宿主 Loader 挂载 ./lib/index.js（提供 /api/quote-bookmarks/* 路由），
+# package.json 里的 dsh.client 声明让 Web 插件注册表把 ./lib/client.js 作为浏览器半区加载。
+- insert:
+    - id: quote-bookmarks
+      name: dsh-quote-bookmarks
